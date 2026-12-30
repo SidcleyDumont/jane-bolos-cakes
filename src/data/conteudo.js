@@ -1,5 +1,5 @@
 // Textos e fotos das seções. As legendas descrevem só o que a foto mostra.
-export const abertura = { titulo: ['Transformando', 'momentos especiais', 'em doces', 'lembranças.'], assinatura: 'Uma celebração começa aqui.', quadros: 96,
+export const abertura = { titulo: ['Transformando', 'momentos especiais', 'em doces', 'lembranças.'], assinatura: 'Uma celebração começa aqui.', assistir: 'Assistir à abertura', quadros: 96,
   // vídeo da Hero (scripts/preparar-heroi.mjs). Sem extensão: existem .webm e .mp4. O bolo é do filme, não é produto da Jane, e o site avisa.
   bolo: { video: '/heroi/bolo', videoLeve: '/heroi/bolo-p', foto: '/heroi/bolo.webp', alt: 'Bolo de chocolate com morangos sobre uma mesa bordô, entre rosas e pétalas' } };
 

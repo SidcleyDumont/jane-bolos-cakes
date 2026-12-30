@@ -41,6 +41,7 @@ Site de apresentação da confeiteira Jane Bolos Cakes, de Mamanguape, PB. Vitri
 - **Bolo antigo da Hero (hoje só na galeria e na imagem de compartilhar):** `scripts/texturas-estudio.py RECORTE.png PROFUNDIDADE.npy`, com mapa do MiDaS, e depois `node scripts/gerar-cenas.cjs URL PASTA` para a cena de reserva.
 - **Trocar o filme da marca:** troque `video-original/logo-reveal-vertical.mp4` e rode `scripts/preparar-intro.sh`. O segundo em que a passagem começa fica em `src/data/abertura-video.js` (`fim`), junto do tempo máximo (`limite`). Se o filme mudar, meça de novo a posição da logo (`TRILHO` em `intro.js`). Para retirar, apague `<Intro />` de `src/pages/index.astro`. Ele toca uma vez por visita.
 - **Refazer o vídeo da Hero:** `node scripts/preparar-heroi.mjs` recorta o bolo de `video-original/logo-reveal-vertical.mp4`, sem a logo. Textos e caminhos em `conteudo.js` (`abertura.bolo`).
+- **Movimento reduzido:** quem desliga as animações no sistema vê a página parada e o botão "Assistir à abertura" (texto em `conteudo.js`), que liga o movimento só naquele carregamento.
 - **Trocar o filme do chocolate:** `python3 scripts/fatiar-chocolate.py`. O corte em 5,3 s é proposital: depois disso o vídeo mostra um bolo que não é da Jane.
 - **Liberar para o Google:** `indexar: true` em `negocio.js`, depois da aprovação da proprietária.
 

@@ -14,7 +14,7 @@ import { intro as i } from '../data/abertura-video.js'; import BotaoWhatsApp fro
   var h = document.documentElement, c = navigator.connection || {}, visto = 0, v = document.querySelector('.intro video');
   try { visto = sessionStorage.getItem('intro'); sessionStorage.setItem('intro', '1'); } catch (e) {}
   // sem filme: já viu nesta visita, link direto para uma seção, movimento reduzido, economia de dados ou rede muito lenta
-  if (visto || location.hash || window.__foto || matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /2g/.test(c.effectiveType || '') || (c.downlink && c.downlink < 1)) return;
+  if (!h.classList.contains('quer-movimento') && (visto || location.hash || window.__foto || matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /2g/.test(c.effectiveType || '') || (c.downlink && c.downlink < 1))) return;
   h.classList.add('com-intro');
   var alta = matchMedia('(max-aspect-ratio: 8/13)').matches; v.dataset.quadro = alta ? v.dataset.quadroAlto : v.dataset.quadroLargo;
   var leve = (c.downlink && c.downlink < 4) || /3g/.test(c.effectiveType || '') ? 'Leve' : ''; // só onde o navegador informa a rede (o Safari não informa)

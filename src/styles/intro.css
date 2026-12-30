@@ -10,5 +10,5 @@
 @media (max-aspect-ratio: 18/35) { .intro-tela > * { position: relative; top: 50%; height: calc(100vw * 35 / 18); margin-top: calc(-50vw * 35 / 18); -webkit-mask: linear-gradient(#0000, #000 6% 94%, #0000); mask: linear-gradient(#0000, #000 6% 94%, #0000); } }
 /* tela mais larga que 16:9: a altura manda, nada é cortado, e as laterais já terminam na cor do fundo */
 @media (min-aspect-ratio: 16/9) { .intro-tela > * { object-fit: contain; } }
-@media (prefers-reduced-motion: reduce) { .com-intro .intro { display: none; } }
+@media (prefers-reduced-motion: reduce) { .com-intro:not(.quer-movimento) .intro { display: none; } }
 .intro-logo { position: fixed; left: 0; top: 0; z-index: 56; height: auto; max-width: none; opacity: 0; transform-origin: 0 0; pointer-events: none; -webkit-mask: linear-gradient(100deg, #000 var(--r, 120%), #0000 calc(var(--r, 120%) + 20%)); mask: linear-gradient(100deg, #000 var(--r, 120%), #0000 calc(var(--r, 120%) + 20%)); will-change: transform; display: none; } .logo-voando .intro-logo { display: block; }

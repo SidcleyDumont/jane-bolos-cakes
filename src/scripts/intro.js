@@ -23,20 +23,28 @@ export function intro(comeca) {
     return { cx: X(240), cy: Y(680 + d - 28 * e), l: 580 * e * z };
   }
   const limite = +caixa.dataset.limite; let saindo = false, quadroFixo = false; const ouvintes = new AbortController(), o = { signal: ouvintes.signal, passive: true };
+  // enquanto o filme cobre a tela, o gesto de rolar só pula a abertura. Sem isto a página corre escondida e a pessoa cai no meio do mergulho
+  const segura = new AbortController(); for (const g of ['wheel', 'touchmove']) addEventListener(g, (e) => { if (e.cancelable && !e.ctrlKey && !(e.touches?.length > 1)) e.preventDefault(); }, { passive: false, signal: segura.signal });
   function sai(rapido) {
     if (saindo) return; saindo = true; ouvintes.abort(); clearInterval(vigia); clearTimeout(prazo); const k = rapido ? 0.6 : 1;
     caixa.style.pointerEvents = 'none'; const naPular = document.activeElement === pular;
     v.pause(); tela.style.transition = 'none'; const cena = tela.firstElementChild; gsap.killTweensOf(cena); const de = ondeEsta(cena), alvo = [...document.querySelectorAll('.nav-marca .marca, .frente-marca .marca')].find((e) => e.getClientRects().length), p = { t: 0 };
+    // a logo do voo é fixa na tela: se a página rolar antes do pouso, ela se dissolve onde está e a definitiva assume, para nunca ficar grande por cima da cena seguinte
+    let solta = false; const larga = () => {
+      if (solta || scrollY < innerHeight * 0.02) return; solta = true; gsap.ticker.remove(larga); gsap.killTweensOf([logo, p]);
+      raiz.classList.remove('logo-voando'); logo.style.display = 'block'; gsap.to(logo, { opacity: 0, duration: 0.22, ease: 'power1.out', onComplete: () => logo.remove() }); gsap.fromTo(alvo, { opacity: 0 }, { opacity: 1, duration: 0.3, delay: 0.1, clearProps: 'opacity' });
+    };
     const segue = () => { const a = alvo.getBoundingClientRect(), t = p.t; gsap.set(logo, { x: de.x + (a.left - de.x) * t, y: de.y + (a.top - de.y) * t - Math.sin(t * Math.PI) * innerHeight * 0.03, scale: 1 + (a.width / de.w - 1) * t }); };
-    logo.style.width = de.w + 'px'; raiz.classList.add('logo-voando'); segue();
+    logo.style.width = de.w + 'px'; raiz.classList.add('logo-voando'); segue(); gsap.ticker.add(larga);
     const b = ondeEsta(cena); brilho.style.setProperty('--x', b.x + b.w * 0.45 + 'px'); brilho.style.setProperty('--y', b.y + b.w * 0.16 + 'px'); brilho.style.setProperty('--t', b.w * 1.5 + 'px');
     // a logo recortada entra exatamente sobre a do filme, a cena vira o bolo real em volta dela e a logo pousa no lugar da marca
     gsap.timeline({ onComplete() { v.removeAttribute('src'); v.load(); raiz.classList.remove('com-intro', 'intro-toca'); caixa.remove(); avisa(); } })
       .to(caixa.querySelectorAll('.intro-pular'), { autoAlpha: 0, duration: 0.2 }, 0).fromTo(logo, { opacity: 0 }, { opacity: 1, duration: 0.3 * k }, 0)
       .fromTo(brilho, { opacity: 0, scale: 0.8 }, { opacity: 0.55, scale: 1, duration: 0.5 * k, ease: 'power1.in' }, 0.05 * k).to(tela, { opacity: 0, duration: 0.75 * k, ease: 'power1.inOut' }, 0.3 * k)
       .call(() => comeca(de.bolo), null, 0.4 * k).to(brilho, { opacity: 0, scale: 1.25, duration: 0.8 * k, ease: 'power1.out' }, 0.6 * k).to(caixa, { opacity: 0, duration: 0.8 * k, ease: 'power1.inOut' }, 0.5 * k)
+      .call(() => segura.abort(), null, 0.8 * k) // a cena já apareceu: a rolagem é liberada
       .to(p, { t: 1, duration: 1.35 * k, ease: 'power3.inOut', onUpdate: segue }, 0.95 * k)
-      .call(() => { raiz.classList.remove('logo-voando'); logo.remove(); gsap.fromTo(alvo, { '--b': '150%' }, { '--b': '-50%', duration: 1.1, ease: 'power1.inOut' }); }, null, 2.3 * k + 0.02);
+      .call(() => { gsap.ticker.remove(larga); if (solta) return; raiz.classList.remove('logo-voando'); logo.remove(); gsap.fromTo(alvo, { '--b': '150%' }, { '--b': '-50%', duration: 1.1, ease: 'power1.inOut' }); }, null, 2.3 * k + 0.02);
     if (naPular) document.querySelector('.pular').focus({ preventScroll: true }), document.querySelector('.pular').blur();
   }
   // vídeo recusado ou com erro: a última cena entra em foto, com a mesma passagem

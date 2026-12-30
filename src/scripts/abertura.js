@@ -10,11 +10,16 @@ const deitado = () => caixa.clientWidth / caixa.clientHeight > 1.15, bolo = $('.
 function quadro() {
   const w = caixa.clientWidth, h = caixa.clientHeight; let f;
   if (deitado()) f = { l: Math.min(w * 0.68, h * 1.36), cy: h * 0.53 }, f.cx = Math.max(w * 0.715, w - f.l * 0.46);
-  else { const topo = $('.frente-marca').getBoundingClientRect().bottom - caixa.getBoundingClientRect().top, pe = $('.aviso-bolo').offsetTop + $('.frente').offsetTop, l = Math.min(w * 1.36, ((pe - topo) * 1.4) / PROP); f = { l, cx: w * 0.5, cy: topo + (pe - topo) * 0.5 - l * PROP * 0.08 }; }
+  else { const m = $('.frente-marca'), topo = m.offsetTop + m.offsetHeight + $('.frente').offsetTop, /* sem os deslocamentos da rolagem */ pe = $('.aviso-bolo').offsetTop + $('.frente').offsetTop, l = Math.min(w * 1.36, ((pe - topo) * 1.4) / PROP); f = { l, cx: w * 0.5, cy: topo + (pe - topo) * 0.5 - l * PROP * 0.08 }; }
   bolo.style.setProperty('--bl', f.l + 'px'); bolo.style.setProperty('--bx', f.cx + 'px'); bolo.style.setProperty('--by', f.cy + 'px'); return f;
 }
 if (!vivo) { quadro(); document.fonts.ready.then(quadro); addEventListener('resize', quadro); }
 if (!vivo) intro(() => {});
+// quem pede movimento reduzido vê a página parada, e só assiste ao filme se quiser: o clique recarrega com o movimento ligado, uma vez
+if (!vivo) try {
+  sessionStorage.getItem('assistir'); const ver = $('.assistir'); ver.hidden = false;
+  ver.addEventListener('click', () => { sessionStorage.setItem('assistir', '1'); scrollTo(0, 0); if (location.hash) history.replaceState(null, '', location.pathname + location.search); location.reload(); });
+} catch { /* sem armazenamento, o botão não aparece */ }
 if (vivo || window.__foto) {
   let noAr = false, textos = null; // a chegada espera o filme da marca, quando ele toca
   const f = quadro();
@@ -42,12 +47,12 @@ if (vivo || window.__foto) {
   if (!window.__foto) {
     textos = gsap.timeline({ paused: true });
     if (!temIntro) textos.fromTo('.nav-marca .marca, .frente-marca .marca', { '--r': '-20%' }, { '--r': '120%', duration: 1.3, ease: 'power1.inOut' }, 0.05).fromTo('.nav-marca .marca, .frente-marca .marca', { '--b': '150%' }, { '--b': '-50%', duration: 1.1, ease: 'power1.inOut' }, 1.1);
-    textos.from('.abertura h1 .linha > span', { yPercent: 112, rotate: 2.5, duration: 1.05, stagger: 0.09, ease: 'power4.out' }, 0.1).from('.frente .acoes', { y: 24, opacity: 0, duration: 0.7, ease: 'power2.out' }, 0.45);
+    textos.from('.abertura h1 .linha > span', { yPercent: 112, rotate: 2.5, duration: 1.05, stagger: 0.09, ease: 'power4.out' }, 0.1).from('.frente .acoes > *', { y: 24, opacity: 0, duration: 0.7, ease: 'power2.out' }, 0.45);
     addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && visivel) gsap.to(S, { ponX: (e.clientX / innerWidth - 0.5) * -0.075, ponY: (e.clientY / innerHeight - 0.5) * 0.04, duration: 1.1, ease: 'power2.out', overwrite: 'auto' }); }, { passive: true });
     // roteiro da rolagem, em unidades: mergulho 0 a 1,2, chocolate 1 a 3, assinatura 1,9 a 3, andares 3,4 a 4,2
     const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 0.5 } });
     tl.to(R, { m: 1, duration: 1.25, ease: 'power1.in' }, 0)
-      .to('.abertura h1 .linha', { x: (i) => (i % 2 ? 1 : -1) * innerWidth * 0.25, y: (i) => (i - 1) * 40, opacity: 0, duration: 0.55, stagger: 0.03, ease: 'power1.in' }, 0.12)
+      .to('.abertura h1 .linha', { x: (i) => (i % 2 ? 1 : -1) * Math.min(28, innerWidth * 0.02), y: (i) => -34 - i * 6, opacity: 0, duration: 0.3, stagger: 0.025, ease: 'power1.inOut' }, 0.06) // sai antes de o bolo chegar ao centro, sem passar da borda
       .to('.frente', { '--veu': 0, duration: 0.6 }, 0.4).to('.frente-marca', { y: -90, opacity: 0, duration: 0.4 }, 0.15).to('.frente .acoes', { y: 70, autoAlpha: 0, duration: 0.4 }, 0.2)
       .fromTo('.chocolate', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35 }, 0.95).to(R, { choco: 1, duration: 0.01 }, 1.31)
       .to({ v: 0 }, { v: 1, duration: 2.7, onUpdate() { choco.vai(this.targets()[0].v, deitado()); } }, 0.95)

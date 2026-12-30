@@ -12,10 +12,11 @@ import { abertura } from '../data/conteudo.js';
     <div class="frente">
       <div class="frente-marca"><Marca classe="lustre" /></div>
       <small class="aviso-bolo">Imagem ilustrativa</small>
+      <button type="button" class="assistir" hidden>{abertura.assistir}</button>
       <h1>{abertura.titulo.map((l, i) => <Fragment>{i ? ' ' : ''}<span class="linha"><span>{l}</span></span></Fragment>)}</h1>
       <div class="acoes"><BotaoWhatsApp>Encomendar pelo WhatsApp</BotaoWhatsApp><a class="botao vazado" href="#bolos">Ver os bolos</a></div>
     </div>
     <div class="andares" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
 </section>
-<script is:inline>matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.add('vivo')</script>
+<script is:inline>(function (h) { if (h.classList.contains('quer-movimento') || !matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('vivo'); })(document.documentElement)</script>

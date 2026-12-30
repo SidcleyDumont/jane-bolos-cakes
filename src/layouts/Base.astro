@@ -17,6 +17,10 @@ const ld = { '@context': 'https://schema.org', '@type': 'Bakery', logo: new URL(
   <link rel="preload" as="font" type="font/woff2" href={fonteTitulo} crossorigin />
   <link rel="preload" as="image" href="/heroi/bolo.webp" fetchpriority="high" />
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <script is:inline>
+    // movimento reduzido e a pessoa clicou em "Assistir à abertura": vale só para este carregamento
+    try { if (sessionStorage.getItem('assistir')) { sessionStorage.removeItem('assistir'); document.documentElement.classList.add('quer-movimento'); } } catch (e) {}
+  </script>
 </head>
 <body><a class="pular" href="#conteudo">Pular para o conteúdo</a><slot /></body>
 </html>
