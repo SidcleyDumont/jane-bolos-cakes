@@ -1,0 +1,8 @@
+---
+// Só aparece quando houver depoimento real e autorizado em src/data/conteudo.js
+import { depoimentos } from '../data/conteudo.js'; const lista = depoimentos.filter((d) => d.autorizado === true && d.texto && d.nome);
+---
+{lista.length > 0 && <section class="depoimentos" aria-labelledby="t-depoimentos">
+  <h2 id="t-depoimentos" data-sobe>Quem já encomendou</h2>
+  <div class={`falas f${Math.min(lista.length, 3)}`}>{lista.map((d) => <figure data-sobe><blockquote>{d.texto}</blockquote><figcaption><strong>{d.nome}</strong>{d.ocasiao && <span>{d.ocasiao}</span>}</figcaption></figure>)}</div>
+</section>}

@@ -7,6 +7,6 @@ import { passos, regras } from '../data/conteudo.js'; import BotaoWhatsApp from 
     <svg class="glace" aria-hidden="true"><path class="g-sombra" /><path class="g-base" /><path class="g-corpo" /><path class="g-luz" /><g class="g-bico"><path d="M-15-64h30L6-4H-6Z" /><path d="M-6-4-4 6 0-1 4 6 6-4" /></g></svg>
     <ol>{passos.map((p, i) => <li><b aria-hidden="true">{i + 1}</b><p>{p}</p></li>)}</ol>
   </div>
-  <div class="regras" data-sobe><h3>Antes de encomendar</h3><ul>{regras.map((r) => <li>{r}</li>)}</ul></div>
+  <div class="regras" id="regras" data-sobe><h3>Antes de encomendar</h3><ul>{regras.map((r) => <li>{r}</li>)}</ul></div>
   <div class="nota"><p>Tudo é combinado diretamente com a confeiteira.</p><BotaoWhatsApp>Encomendar pelo WhatsApp</BotaoWhatsApp></div>
 </section>

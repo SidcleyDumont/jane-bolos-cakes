@@ -44,7 +44,7 @@ export const categorias = {
 export const precos = {
   porQuilo: [
     { id: 'quilo', foto: 'quilo', real: true, alt: 'Bolo azul sem topo, com bordas brancas, flores vermelhas e uma frase escrita na cobertura', nome: 'Quilo do bolo, sem topo', valor: 'R$ 80', cta: 'Quero este bolo' },
-    { id: 'topoSimples', foto: 'topo-simples', real: true, alt: 'Bolo vermelho com laços e topo simples de papel, tema cerejas, com nome e nove anos', nome: 'Topo simples', antes: 'acréscimo de', valor: 'R$ 12', nota: 'Somente se o cliente quiser.', cta: 'Quero com topo simples' },
+    { id: 'topoSimples', foto: 'topo-simples', real: true, alt: 'Bolo vermelho com laços e topo simples de papel, tema cerejas', nome: 'Topo simples', antes: 'acréscimo de', valor: 'R$ 12', nota: 'Somente se o cliente quiser.', cta: 'Quero com topo simples' },
     // vídeo provisório: trecho do vídeo da Jane confeitando. Trocar pelo de 8 segundos quando ele chegar
     { id: 'topo3d', video: 'topo-borboletas', alt: 'Bolo lilás com borboletas, flores e topo com nome', nome: 'Topo mais elaborado, em 3D', antes: 'acréscimo de', valor: 'R$ 15', nota: 'Somente se o cliente quiser.', cta: 'Quero com topo 3D' },
   ],
@@ -66,6 +66,8 @@ export const regras = [
   'Não agenda sem a entrada dos 50%.',
   'Em caso de desistência, os 50% da entrada não são devolvidos, porque são usados para comprar a mercadoria da encomenda.',
 ];
+// Só depoimento real, com autorização de quem escreveu: { texto: '...', nome: 'Nome', ocasiao: 'Bolo de 5 anos', autorizado: true }. Lista vazia = a seção não existe no site.
+export const depoimentos = [];
 export const passos = [
   'Escolha o tema e a data da sua festa.',
   'Chame a Jane pelo WhatsApp e conte o que você deseja.',
