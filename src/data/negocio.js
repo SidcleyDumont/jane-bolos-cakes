@@ -1,7 +1,7 @@
 // Fonte única dos dados do negócio. Só entra aqui o que a Jane confirmou.
 export const site = {
   url: 'https://jane-bolos-cakes.vercel.app',
-  indexar: false, // versão de apresentação. Mudar para true quando a proprietária aprovar.
+  indexar: true, // liberado para o Google em 30/12/2026, com autorização da proprietária. false volta a bloquear
   titulo: 'Bolos de aniversário em Mamanguape, PB | Jane Bolos Cakes',
   descricao: 'Confeitaria em Mamanguape, PB. Bolos personalizados para aniversários e festas, mini bolos, doces e salgados. Veja preços e encomende pelo WhatsApp.',
   verificacaoGoogle: '', // código da etiqueta HTML do Search Console. Vazio = não aparece na página
