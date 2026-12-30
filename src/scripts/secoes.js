@@ -16,9 +16,8 @@ if (vivo) {
   ScrollTrigger.create({ trigger: trilha, start: 'top 72%', end: 'bottom 66%', scrub: true, onUpdate: (s) => { avanco = s.progress; pinta(); } });
   $$('[data-deriva]').forEach((e) => { const v = +e.dataset.deriva; gsap.fromTo(e, { yPercent: -v / 2 }, { yPercent: v / 2, ease: 'none', scrollTrigger: { trigger: e.closest('section,article') || e, start: 'top bottom', end: 'bottom top', scrub: true } }); });
   $$('[data-sobe]').forEach((e) => { const alvo = e.children.length ? e.children : e; gsap.from(alvo, { y: 56, opacity: 0, duration: 1, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 88%' } }); });
-  $$('.desenho').forEach((s) => { const p = $$('path', s); p.forEach((x) => { const c = Math.max(1, x.getTotalLength()); x.style.strokeDasharray = c + 1; }); gsap.from(p, { strokeDashoffset: (i, x) => x.getTotalLength() + 1, duration: 1.5, stagger: 0.18, ease: 'power2.inOut', scrollTrigger: { trigger: s, start: 'top 85%' } }); });
+  $$('.prato-foto').forEach((f) => { gsap.fromTo(f.querySelector('img'), { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } }); });
   gsap.fromTo('.doces', { clipPath: 'inset(0 9% 0 9%)' }, { clipPath: 'inset(0 0% 0 0%)', ease: 'none', scrollTrigger: { trigger: '.doces', start: 'top 95%', end: 'top 30%', scrub: true } });
   gsap.from('.sobre > img', { xPercent: 9, scale: 1.05, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: '.sobre', start: 'top 90%', end: 'top 10%', scrub: true } });
   gsap.from('.final-luz', { opacity: 0.2, scale: 0.5, ease: 'none', scrollTrigger: { trigger: '.final', start: 'top 80%', end: 'top 10%', scrub: true } });
-  gsap.from('.rodape-letreiro path', { yPercent: 60, opacity: 0, duration: 0.9, stagger: 0.035, ease: 'power3.out', scrollTrigger: { trigger: '.rodape-letreiro', start: 'top 98%' } });
 }

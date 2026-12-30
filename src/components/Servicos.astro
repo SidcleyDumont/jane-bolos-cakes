@@ -1,5 +1,5 @@
 ---
-import BotaoWhatsApp from './BotaoWhatsApp.astro'; import Desenho from './Desenho.astro'; import { categorias as c } from '../data/conteudo.js';
+import BotaoWhatsApp from './BotaoWhatsApp.astro'; import Categoria from './Categoria.astro'; import { categorias as c } from '../data/conteudo.js';
 const Linha = ['chantininho', 'ganache'], Linha2 = ['tortas', 'salgados'];
 ---
 <section class="servicos" aria-labelledby="t-servicos">
@@ -11,6 +11,6 @@ const Linha = ['chantininho', 'ganache'], Linha2 = ['tortas', 'salgados'];
   </article>
   {[Linha, Linha2].map((l, k) => (<Fragment>
     {k === 1 && <article class="doces"><img src="/fotos/doces-forminha-rosa-1440.webp" srcset="/fotos/doces-forminha-rosa-640.webp 640w, /fotos/doces-forminha-rosa-1080.webp 1080w, /fotos/doces-forminha-rosa-1440.webp 1440w" sizes="100vw" width="1440" height="1897" alt="Doces rosa, lilás e com granulado em forminhas pink" loading="lazy" data-deriva="-14" /><div data-sobe><h3>{c.doces.nome}</h3><p>{c.doces.texto}</p><BotaoWhatsApp tipo="doces" classe="botao claro">{c.doces.cta}</BotaoWhatsApp></div></article>}
-    <div class={`dupla-escrita d${k}`}>{l.map((id) => <article><Desenho nome={c[id].icone} /><div data-sobe><h3>{c[id].nome}</h3><p>{c[id].texto}</p><BotaoWhatsApp tipo={id} classe="ligacao">{c[id].cta}</BotaoWhatsApp></div></article>)}</div>
+    <div class={`pratos d${k}`}>{l.map((id) => <Categoria id={id} />)}</div>
   </Fragment>))}
 </section>

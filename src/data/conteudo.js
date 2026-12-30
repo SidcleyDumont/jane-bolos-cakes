@@ -25,13 +25,14 @@ export const galeria = [
   b('bolo-animadinhos', 860, 1709, 'rosa', '9', 'Nove meses de festa', 'Bolo branco e azul de nove meses com crianças desenhadas no topo'),
   b('bolo-sempre-foi-voce', 1278, 1268, 'choco', 'Amor', 'Uma mensagem no topo', 'Bolo branco com bordas azuis e uma mensagem de amor no topo', { menor: true }),
 ];
+// foto: arquivos em public/categorias. ilustrativa = não é produto da Jane, e o site avisa.
 export const categorias = {
   aniversario: { nome: 'Bolos de aniversário', texto: 'Com o tema, o nome e a idade de quem faz a festa.', cta: 'Quero um bolo' },
-  chantininho: { nome: 'Chantininho', texto: 'Bolos com cobertura em chantininho.', cta: 'Quero chantininho', icone: 'bico' },
-  ganache: { nome: 'Ganache cake', texto: 'Para quem prefere um bolo com ganache.', cta: 'Quero ganache cake', icone: 'ganache' },
+  chantininho: { nome: 'Chantininho', texto: 'Bolos com cobertura em chantininho.', cta: 'Quero chantininho', foto: { larguras: [640, 1080], alt: 'Mão da Jane confeitando com bico um bolo de cobertura rosa' } },
+  ganache: { nome: 'Ganache cake', texto: 'Para quem prefere um bolo com ganache.', cta: 'Quero ganache cake', botao: 'claro', foto: { larguras: [640, 1080, 1600], alt: 'Bolo de festa coberto de ganache de chocolate, com brigadeiros e morangos no topo', ilustrativa: true } },
   doces: { nome: 'Doces', texto: 'Docinhos para a mesa da festa.', cta: 'Quero doces' },
-  tortas: { nome: 'Tortas', texto: 'Pergunte à Jane quais são as opções.', cta: 'Quero uma torta', icone: 'torta' },
-  salgados: { nome: 'Salgados', texto: 'Para completar a mesa da comemoração.', cta: 'Quero salgados', icone: 'salgado' },
+  tortas: { nome: 'Tortas', texto: 'Pergunte à Jane quais são as opções.', cta: 'Quero uma torta', foto: { larguras: [640, 1080, 1600], alt: 'Fatia de torta com camadas de creme e morangos frescos', ilustrativa: true } },
+  salgados: { nome: 'Salgados', texto: 'Para completar a mesa da comemoração.', cta: 'Quero salgados', botao: 'claro', foto: { larguras: [640, 1080, 1600], alt: 'Prato com coxinhas, bolinhas, quibes e empadinhas', ilustrativa: true } },
 };
 export const passos = [
   'Escolha o tema e a data da sua festa.',

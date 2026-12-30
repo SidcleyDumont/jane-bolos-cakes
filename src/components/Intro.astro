@@ -2,8 +2,8 @@
 // Filme da marca. O script em linha decide antes da primeira pintura se ele toca; scripts/intro.js cuida do fim e da passagem.
 import { intro as i } from '../data/abertura-video.js'; import BotaoWhatsApp from './BotaoWhatsApp.astro';
 ---
-<div class="intro" data-espera={i.espera} data-fim={i.fim}>
-  <div class="intro-tela"><video muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-larga={i.larga} data-alta={i.alta} data-larga-mp4={i.largaMp4} data-alta-mp4={i.altaMp4} data-quadro-largo={i.quadroLargo} data-quadro-alto={i.quadroAlto}></video></div>
+<div class="intro" data-espera={i.espera} data-fim={i.fim} data-limite={i.limite}>
+  <div class="intro-tela"><video muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-larga={i.larga} data-alta={i.alta} data-larga-mp4={i.largaMp4} data-alta-mp4={i.altaMp4} data-larga-leve={i.largaLeve} data-larga-leve-mp4={i.largaLeveMp4} data-alta-leve={i.altaLeve} data-alta-leve-mp4={i.altaLeveMp4} data-quadro-largo={i.quadroLargo} data-quadro-alto={i.quadroAlto}></video></div>
   <div class="intro-brilho" aria-hidden="true"></div>
   <button type="button" class="intro-pular">{i.pular}</button>
   <BotaoWhatsApp classe="intro-pular intro-zap">{i.encomendar}</BotaoWhatsApp>
@@ -17,11 +17,12 @@ import { intro as i } from '../data/abertura-video.js'; import BotaoWhatsApp fro
   if (visto || location.hash || window.__foto || matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /2g/.test(c.effectiveType || '') || (c.downlink && c.downlink < 1)) return;
   h.classList.add('com-intro');
   var alta = matchMedia('(max-aspect-ratio: 8/13)').matches; v.dataset.quadro = alta ? v.dataset.quadroAlto : v.dataset.quadroLargo;
-  v.muted = true; v.src = v.dataset[(alta ? 'alta' : 'larga') + (v.canPlayType('video/webm; codecs="vp9"') && !/iP(hone|ad)|^((?!chrom|android).)*safari/i.test(navigator.userAgent) ? '' : 'Mp4')];
+  var leve = (c.downlink && c.downlink < 4) || /3g/.test(c.effectiveType || '') ? 'Leve' : ''; // só onde o navegador informa a rede (o Safari não informa)
+  v.muted = true; v.src = v.dataset[(alta ? 'alta' : 'larga') + leve + (v.canPlayType('video/webm; codecs="vp9"') && !/iP(hone|ad)|^((?!chrom|android).)*safari/i.test(navigator.userAgent) ? '' : 'Mp4')];
   v.addEventListener('playing', function () { h.classList.add('intro-toca'); }, { once: true });
   var p = v.play(); if (p) p.catch(function (e) { v.dataset.falhou = e.name; v.dispatchEvent(new Event('falhou')); });
   // garantia: se o script principal não chegar, a cortina sai sozinha
-  var tira = function () { if (!window.__intro) h.classList.remove('com-intro'); };
-  document.querySelector('button.intro-pular').addEventListener('click', tira); v.addEventListener('ended', tira); v.addEventListener('error', tira); setTimeout(tira, 14500); setTimeout(function () { if (!h.classList.contains('intro-toca')) tira(); }, 4000);
+  var tira = function () { if (window.__intro || !h.classList.contains('com-intro')) return; h.classList.remove('com-intro', 'intro-toca'); v.removeAttribute('src'); v.load(); };
+  document.querySelector('button.intro-pular').addEventListener('click', tira); v.addEventListener('ended', tira); v.addEventListener('error', tira); setTimeout(tira, 9500); setTimeout(function () { if (!h.classList.contains('intro-toca')) tira(); }, 3000);
 })();
 </script>

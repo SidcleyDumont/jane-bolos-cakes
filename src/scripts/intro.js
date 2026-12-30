@@ -8,12 +8,15 @@ export function intro(comeca) {
   if (!temIntro) return comeca();
   window.__intro = 1; const caixa = document.querySelector('.intro'), tela = caixa.querySelector('.intro-tela'), v = caixa.querySelector('video'), brilho = caixa.querySelector('.intro-brilho'), pular = caixa.querySelector('button.intro-pular');
   const logo = document.querySelector('.intro-logo'); logo.src = logo.dataset.src;
-  // posição da logo dentro do filme no instante da passagem, medida na extração. Quadros alto (720x1400) e largo (1600x900)
+  // onde a logo está no filme original (480x854) a cada meio segundo, de 3 s a 9 s: x, y e largura, medidos quadro a quadro. A câmera recua, então muda com o tempo
+  const TRILHO = [[21.3, 34.6, 459.4], [31.3, 50.5, 438.4], [39.3, 63.7, 421.4], [45.8, 74.7, 407.4], [51.8, 84.3, 395.1], [56.5, 92.3, 385.1], [60.4, 99, 376.9], [64.1, 104.9, 369.5], [67, 109.8, 363.7], [69.2, 114.2, 358.9], [71.4, 118.1, 354.1], [73.7, 121.7, 349.6], [75, 124.6, 345.9]];
+  // o mesmo ponto nos quadros da web: alto (720x1400) e largo (1600x900)
   function ondeEsta(e) {
-    const alto = v.dataset.quadro === v.dataset.quadroAlto, [nw, nh, x, y, w] = alto ? [720, 1400, 113.0999984741211, 247.8000030517578, 517.7000122070312] : [1600, 900, 626.4000244140625, 132.10000610351562, 363.70001220703125], r = e.getBoundingClientRect(), s = r.width / r.height > 1.7779 ? r.height / nh : Math.max(r.width / nw, r.height / nh);
+    const alto = v.dataset.quadro === v.dataset.quadroAlto, i = Math.min(12, Math.max(0, ((quadroFixo ? 8.6 : v.currentTime) - 3) * 2)), n = Math.min(11, Math.floor(i)), [ox, oy, ow] = TRILHO[n].map((a, j) => a + (TRILHO[n + 1][j] - a) * (i - n)),
+      [nw, nh, k, dx, dy] = alto ? [720, 1400, 1.5, 0, 60] : [1600, 900, 900 / 854, 547, 0], x = dx + ox * k, y = dy + oy * k, w = ow * k, r = e.getBoundingClientRect(), s = r.width / r.height > 1.7779 ? r.height / nh : Math.max(r.width / nw, r.height / nh);
     return { x: r.left + (r.width - nw * s) * 0.5 + x * s, y: r.top + (r.height - nh * s) * 0.5 + y * s, w: w * s };
   }
-  let saindo = false, quadroFixo = false; const ouvintes = new AbortController(), o = { signal: ouvintes.signal, passive: true };
+  const limite = +caixa.dataset.limite; let saindo = false, quadroFixo = false; const ouvintes = new AbortController(), o = { signal: ouvintes.signal, passive: true };
   function sai(rapido) {
     if (saindo) return; saindo = true; ouvintes.abort(); clearInterval(vigia); clearTimeout(prazo); const k = rapido ? 0.6 : 1;
     caixa.style.pointerEvents = 'none'; const naPular = document.activeElement === pular;
@@ -34,12 +37,12 @@ export function intro(comeca) {
   function semVideo() {
     if (saindo || quadroFixo) return; quadroFixo = true; clearInterval(vigia); clearTimeout(prazo); const im = new Image(); im.alt = '';
     const limite = setTimeout(() => sai(true), 2000); im.onerror = () => sai(true);
-    im.onload = () => { if (saindo) return; clearTimeout(limite); v.replaceWith(im); raiz.classList.add('intro-toca'); gsap.fromTo(im, { scale: 1.06 }, { scale: 1, duration: 2.4, ease: 'power2.out' }); setTimeout(sai, 2300); }; im.src = v.dataset.quadro;
+    im.onload = () => { if (saindo) return; clearTimeout(limite); v.replaceWith(im); raiz.classList.add('intro-toca'); gsap.fromTo(im, { scale: 1.06 }, { scale: 1, duration: 2.4, ease: 'power2.out' }); setTimeout(sai, Math.max(300, Math.min(2300, limite - performance.now()))); }; im.src = v.dataset.quadro;
   }
   // rede lenta: não começou no prazo, ou travou no meio, o site abre
   const prazo = setTimeout(() => { if (!v.currentTime) sai(true); }, Math.max(0, +caixa.dataset.espera - performance.now()));
   let antes = 0, parado = 0; const vigia = setInterval(() => {
-    if (document.hidden) return; if (v.currentTime >= +caixa.dataset.fim) return sai(); parado = v.currentTime > 0 && v.currentTime === antes ? parado + 1 : 0; antes = v.currentTime; if (parado > 14) v.paused ? v.play().catch(semVideo) : sai(true); if (parado > 24) sai(true); }, 100);
+    if (document.hidden) return; if (v.currentTime >= +caixa.dataset.fim || performance.now() >= limite) return sai(); parado = v.currentTime > 0 && v.currentTime === antes ? parado + 1 : 0; antes = v.currentTime; if (parado > 14) v.paused ? v.play().catch(semVideo) : sai(true); if (parado > 24) sai(true); }, 100);
   v.addEventListener('ended', () => sai(), o); v.addEventListener('error', semVideo, o); v.addEventListener('falhou', semVideo, o); if (v.error || v.dataset.falhou) semVideo();
   pular.addEventListener('click', () => sai(true), o); addEventListener('wheel', () => sai(true), o); addEventListener('touchmove', () => sai(true), o);
   addEventListener('keydown', (e) => { if (['Escape', 'ArrowDown', 'PageDown', 'End'].includes(e.key)) sai(true); }, o);
