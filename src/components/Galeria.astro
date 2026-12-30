@@ -1,0 +1,29 @@
+---
+import BotaoWhatsApp from './BotaoWhatsApp.astro'; import { galeria } from '../data/conteudo.js';
+const n = galeria.length, seta = { a: 'M15 4 7 12l8 8', p: 'm9 4 8 8-8 8' };
+const fontes = (g) => g.recorte.endsWith('.webp') ? { src: g.recorte } : { src: `${g.recorte}-1300.webp`, srcset: `${g.recorte}-700.webp ${Math.round((700 * g.w) / g.h)}w, ${g.recorte}-1300.webp ${Math.round((1300 * g.w) / g.h)}w` };
+---
+<section class="galeria" id="bolos" aria-labelledby="t-bolos" data-galeria>
+  <h2 id="t-bolos">Os bolos da Jane</h2>
+  <div class="palco" role="group" aria-roledescription="carrossel" aria-label="Fotos dos bolos" data-palco>
+    {galeria.map((g, i) => { const f = fontes(g); return (
+      <button class:list={['slide', { claro: g.claro, menor: g.menor, longa: g.marca.length > 2, dupla: g.marca.length === 2 }]} type="button" data-slide={i} data-claro={g.claro ? 1 : 0} data-legenda-texto={g.legenda} data-grande={`/fotos/${g.foto}-1440.webp`} aria-label={`Ampliar foto ${i + 1} de ${n}: ${g.alt}`} hidden={i > 0} tabindex={i ? -1 : 0} style={`--a:${g.cor[0]};--b:${g.cor[1]};--c:${g.cor[2]};--ar:${(g.w / g.h).toFixed(3)}`}>
+        <span class="numero" aria-hidden="true">{g.marca}</span><span class="chao" aria-hidden="true"></span>
+        <img {...(i ? { 'data-src': f.src, 'data-srcset': f.srcset ?? '' } : { ...f, loading: 'lazy' })} sizes="(min-width: 900px) 45vw, 84vw" width={g.w} height={g.h} alt={g.alt} draggable="false" />
+      </button>); })}
+  </div>
+  <div class="galeria-pe">
+    <div class="galeria-texto"><p class="legenda" data-legenda>{galeria[0].legenda}</p><BotaoWhatsApp tipo="aniversario" classe="ligacao">Quero um bolo assim</BotaoWhatsApp></div>
+    <div class="controles">
+      <button type="button" class="seta" data-anterior aria-label="Bolo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={seta.a} /></svg></button>
+      <button type="button" class="seta" data-pausa aria-label="Pausar a troca automática"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8.5 5v14M15.5 5v14" /><path class="i-toca" d="m8 5 11 7-11 7Z" /></svg></button>
+      <button type="button" class="seta" data-proximo aria-label="Próximo bolo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={seta.p} /></svg></button>
+    </div>
+    <ol class="marcas" data-miniaturas aria-label="Escolher uma foto">{galeria.map((g, i) => <li><button type="button" data-ir={i} aria-label={`Foto ${i + 1} de ${n}, ${g.legenda}`} aria-current={i === 0 ? 'true' : undefined}></button></li>)}</ol>
+  </div>
+  <dialog class="ampliada" data-ampliada aria-label="Foto ampliada">
+    <button type="button" class="fechar" data-fechar>Fechar</button>
+    <img data-ampliada-img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+    <div class="ampliada-barra"><button type="button" class="seta" data-anterior aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={seta.a} /></svg></button><p data-legenda></p><button type="button" class="seta" data-proximo aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={seta.p} /></svg></button></div>
+  </dialog>
+</section>

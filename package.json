@@ -1,0 +1,25 @@
+{
+  "name": "jane-bolos-cakes",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "fotos": "python3 scripts/otimizar-fotos.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/gloock": "^6.0.0",
+    "astro": "^7.5.5",
+    "gsap": "^3.15.1"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  }
+}

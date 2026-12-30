@@ -1,0 +1,11 @@
+---
+import { passos } from '../data/conteudo.js'; import BotaoWhatsApp from './BotaoWhatsApp.astro';
+---
+<section class="passos" id="como-encomendar" aria-labelledby="t-passos">
+  <h2 id="t-passos">Como encomendar</h2>
+  <div class="trilha">
+    <svg class="glace" aria-hidden="true"><path class="g-sombra" /><path class="g-corpo" /><path class="g-luz" /><g class="g-bico"><path d="M-15-64h30L6-4H-6Z" /><path d="M-6-4-4 6 0-1 4 6 6-4" /></g></svg>
+    <ol>{passos.map((p, i) => <li><b aria-hidden="true">{i + 1}</b><p>{p}</p></li>)}</ol>
+  </div>
+  <div class="nota"><p>Tudo é combinado diretamente com a confeiteira.</p><BotaoWhatsApp>Encomendar pelo WhatsApp</BotaoWhatsApp></div>
+</section>

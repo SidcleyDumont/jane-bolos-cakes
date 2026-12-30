@@ -1,0 +1,10 @@
+---
+import { negocio } from '../data/negocio.js'; import Marca from './Marca.astro';
+---
+<section class="sobre" aria-labelledby="t-sobre">
+  <div class="sobre-nome" aria-hidden="true"><Marca sizes="(min-width: 900px) 32vw, 66vw" adiar /></div>
+  <img src="/bolos/jane-confeitando-1300.webp" srcset="/bolos/jane-confeitando-700.webp 679w, /bolos/jane-confeitando-1300.webp 1261w" sizes="(min-width: 900px) 62vw, 100vw" width="1320" height="1361" alt="Jane, de dolmã rosa, confeitando um bolo com cobertura rosa" loading="lazy" />
+  <div class="sobre-texto" data-sobe><h2 id="t-sobre">Quem confeita é a Jane</h2>
+    <p>Conheça Jane Bolos Cakes, uma confeiteira de Mamanguape que prepara bolos para aniversário, chantininho, ganache cake, doces, tortas e salgados.</p>
+    <a class="botao claro" href={negocio.instagram.url} target="_blank" rel="noopener noreferrer">Conheça o Instagram</a></div>
+</section>

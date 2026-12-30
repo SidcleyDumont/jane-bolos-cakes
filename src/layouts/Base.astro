@@ -1,0 +1,23 @@
+---
+import { site, negocio } from '../data/negocio.js';
+import fonteTitulo from '@fontsource/gloock/files/gloock-latin-400-normal.woff2?url';
+import '../styles/global.css'; import '../styles/abertura.css'; import '../styles/secoes.css'; import '../styles/intro.css';
+const og = new URL('/compartilhar.jpg', site.url).href;
+const ld = { '@context': 'https://schema.org', '@type': 'Bakery', logo: new URL('/marca/logo-fundo-bordo.png', site.url).href, name: negocio.nome, url: site.url, image: og, email: negocio.email, telephone: '+' + negocio.whatsapp.numero, address: { '@type': 'PostalAddress', streetAddress: 'Rua Rivaldo Calixto, S/N, Areal', addressLocality: 'Mamanguape', addressRegion: 'PB', addressCountry: 'BR' }, sameAs: [negocio.instagram.url] };
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{site.titulo}</title><meta name="description" content={site.descricao} />
+  {!site.indexar && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="canonical" href={site.url + '/'} /><meta name="theme-color" content="#1b0309" />
+  <meta property="og:type" content="website" /><meta property="og:locale" content="pt_BR" /><meta property="og:title" content={site.titulo} /><meta property="og:description" content={site.descricao} /><meta property="og:url" content={site.url} /><meta property="og:image" content={og} /><meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" /><link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" as="font" type="font/woff2" href={fonteTitulo} crossorigin />
+  <link rel="preload" as="image" href="/estudio/bolo.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="/estudio/mapa.webp" />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</head>
+<body><a class="pular" href="#conteudo">Pular para o conteúdo</a><slot /></body>
+</html>

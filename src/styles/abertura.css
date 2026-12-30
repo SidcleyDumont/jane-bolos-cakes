@@ -1,0 +1,24 @@
+@property --veu { syntax: '<number>'; inherits: true; initial-value: 1; }
+.abertura { position: relative; background: var(--noite); } .vivo .abertura { height: 560svh; }
+.cena { position: relative; height: calc(100svh - var(--doca)); min-height: 460px; overflow: hidden; isolation: isolate; } .vivo .cena { position: sticky; top: 0; }
+.cena > canvas, .retaguarda, .retaguarda img, .chocolate, .chocolate canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .retaguarda img { object-fit: cover; }
+.vivo .retaguarda { visibility: hidden; opacity: 0; animation: socorro .6s 3.5s forwards; } @keyframes socorro { to { visibility: visible; opacity: 1; } } .com-luz:not(.sem-gl) .retaguarda { display: none; } .sem-gl .retaguarda { visibility: visible; opacity: 1; animation: none; }
+.chocolate { z-index: 2; background: #150804; visibility: hidden; } .chocolate::after { content: ''; position: absolute; inset: 0; background: radial-gradient(75% 60% at 50% 48%, #15080499, #15080400 70%); }
+.assinatura { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 26px; visibility: hidden; } .marca-filme { width: min(78vw, 56svh); } .assinatura p { font: 400 clamp(1.4rem, 1rem + 1.6vw, 2.4rem)/1.1 var(--titulo); }
+.andares { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; pointer-events: none; } .andares i { flex: 1; margin-top: -1px; background: var(--rosa-fundo); visibility: hidden; } .vivo .andares i { visibility: visible; transform: translateY(305%); }
+.frente { position: absolute; inset: 0; z-index: 4; padding: calc(var(--nav) + 6px) clamp(14px, 4.4vw, 60px) 16px; display: flex; flex-direction: column; }
+.frente-marca { width: min(42vw, 18svh); margin: -6px auto auto; }
+h1 { font-size: min(10.2vw, 6.7svh); line-height: .93; letter-spacing: -.024em; margin-bottom: 2.2svh; text-shadow: 0 2px 26px #170208b3; }
+h1 .linha { display: block; overflow: clip; overflow-clip-margin: .03em; padding: .04em .06em .14em 0; margin-bottom: -.18em; } h1 .linha > span { display: inline-block; white-space: nowrap; transform-origin: 0 100%; }
+.frente::before { content: ''; position: absolute; inset: auto 0 0; height: 46%; z-index: -1; background: linear-gradient(#17020800, #170208e0 62%); }
+.frente::after { content: ''; position: absolute; inset: 0 0 auto; height: 34%; z-index: -1; background: linear-gradient(#170208e6 52%, #17020800); } .frente::before, .frente::after { opacity: var(--veu, 1); }
+.frente .acoes { flex-wrap: nowrap; gap: 8px; } .frente .botao { min-height: 50px; padding-inline: clamp(6px, 2.2vw, 12px); font-size: clamp(.75rem, 3.08vw, .9375rem); letter-spacing: 0; white-space: nowrap; gap: 6px; flex: 1 1 auto; } .frente .zap { width: 17px; height: 17px; } .frente .botao.vazado { background: #17020880; }
+@media (max-width: 359px) { .frente .zap { display: none; } .frente .botao { padding-inline: 5px; font-size: .7125rem; } }
+@media (min-width: 700px) { .frente .botao { flex: none; padding-inline: 26px; font-size: .9375rem; letter-spacing: .035em; } }
+@media (min-aspect-ratio: 23/20) {
+  .frente { justify-content: center; padding: var(--nav) var(--margem) 0; } .frente-marca { display: none; } .frente::before { inset: 0 45% 0 0; height: auto; background: linear-gradient(90deg, #170208d9, #17020800); }
+  h1 { font-size: min(5.2vw, 13.2svh); margin-bottom: 5svh; } h1 .linha:nth-of-type(3) { padding-left: .9em; } .marca-filme { width: min(42vw, 66svh); }
+}
+@media (max-width: 1023px) and (min-aspect-ratio: 23/20) { .frente-marca { display: block; width: 116px; margin: 0 0 12px; } h1 { font-size: min(5.2vw, 12svh); margin-bottom: 3svh; } }
+@media (max-height: 500px) and (min-aspect-ratio: 3/2) { .cena { min-height: 0; } .frente { padding: 44px 32px 0; } .frente .frente-marca { width: 74px; margin-bottom: 6px; } .frente h1 { font-size: min(5.2vw, 10.4svh); margin-bottom: 10px; } .frente .botao { min-height: 46px; } .assinatura { gap: 10px; } }
+@media (min-aspect-ratio: 23/20) and (max-aspect-ratio: 3/2) { h1 { font-size: 4.3vw; } .frente .acoes { flex-wrap: wrap; max-width: 38vw; } }

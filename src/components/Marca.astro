@@ -1,0 +1,5 @@
+---
+// Logo oficial, extraída do filme da marca. Uma versão só, em três tamanhos de arquivo.
+const { classe = '', sizes = '170px', adiar = false } = Astro.props;
+---
+<span class={`marca ${classe}`}><img src="/marca/logo-720.webp" srcset="/marca/logo-360.webp 360w, /marca/logo-720.webp 720w, /marca/logo-1400.webp 1400w" sizes={sizes} width="1400" height="1264" alt="" loading={adiar ? 'lazy' : 'eager'} decoding="async" /></span>

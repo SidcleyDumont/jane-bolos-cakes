@@ -1,0 +1,16 @@
+---
+import BotaoWhatsApp from './BotaoWhatsApp.astro'; import Desenho from './Desenho.astro'; import { categorias as c } from '../data/conteudo.js';
+const Linha = ['chantininho', 'ganache'], Linha2 = ['tortas', 'salgados'];
+---
+<section class="servicos" aria-labelledby="t-servicos">
+  <h2 id="t-servicos">O que a Jane faz</h2>
+  <article class="festa">
+    <div class="festa-luz" aria-hidden="true"></div>
+    <img src="/bolos/bolo-borboletas-trinta-1300.webp" srcset="/bolos/bolo-borboletas-trinta-700.webp 382w, /bolos/bolo-borboletas-trinta-1300.webp 709w" sizes="(min-width: 900px) 40vw, 74vw" width="708" height="1298" alt="Bolo rosa e branco com borboletas, pérolas douradas e o número 30" loading="lazy" data-deriva="-9" />
+    <div data-sobe><h3>{c.aniversario.nome}</h3><p>{c.aniversario.texto}</p><BotaoWhatsApp tipo="aniversario" classe="botao">{c.aniversario.cta}</BotaoWhatsApp></div>
+  </article>
+  {[Linha, Linha2].map((l, k) => (<Fragment>
+    {k === 1 && <article class="doces"><img src="/fotos/doces-forminha-rosa-1440.webp" srcset="/fotos/doces-forminha-rosa-640.webp 640w, /fotos/doces-forminha-rosa-1080.webp 1080w, /fotos/doces-forminha-rosa-1440.webp 1440w" sizes="100vw" width="1440" height="1897" alt="Doces rosa, lilás e com granulado em forminhas pink" loading="lazy" data-deriva="-14" /><div data-sobe><h3>{c.doces.nome}</h3><p>{c.doces.texto}</p><BotaoWhatsApp tipo="doces" classe="botao claro">{c.doces.cta}</BotaoWhatsApp></div></article>}
+    <div class={`dupla-escrita d${k}`}>{l.map((id) => <article><Desenho nome={c[id].icone} /><div data-sobe><h3>{c[id].nome}</h3><p>{c[id].texto}</p><BotaoWhatsApp tipo={id} classe="ligacao">{c[id].cta}</BotaoWhatsApp></div></article>)}</div>
+  </Fragment>))}
+</section>

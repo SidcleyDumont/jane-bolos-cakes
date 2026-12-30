@@ -1,0 +1,13 @@
+---
+import Marca from './Marca.astro'; import { negocio, linkWhatsApp } from '../data/negocio.js'; const n = negocio;
+---
+<footer class="rodape" id="contato">
+  <div class="rodape-marca"><h2 class="so-leitor">Contato</h2><Marca sizes="(min-width: 900px) 320px, 62vw" adiar /><p><strong>{n.nome}</strong><br />{n.cidade}</p></div>
+  <dl>
+    <div><dt>WhatsApp</dt><dd><a href={linkWhatsApp()} target="_blank" rel="noopener noreferrer" data-wa="geral">{n.whatsapp.exibicao}</a></dd></div>
+    <div><dt>Instagram</dt><dd><a href={n.instagram.url} target="_blank" rel="noopener noreferrer">{n.instagram.usuario}</a></dd></div>
+    <div><dt>E-mail</dt><dd><a href={`mailto:${n.email}`}>{n.email}</a></dd></div>
+    <div><dt>Endereço</dt><dd>{n.endereco}</dd></div>
+    <div><dt>Perfil parceiro</dt><dd><a href={n.parceiro.url} target="_blank" rel="noopener noreferrer">{n.parceiro.usuario}</a></dd></div>
+  </dl>
+</footer>

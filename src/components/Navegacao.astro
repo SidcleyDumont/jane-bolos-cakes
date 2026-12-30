@@ -1,0 +1,4 @@
+---
+import Marca from './Marca.astro'; import { menu, negocio } from '../data/negocio.js';
+---
+<header class="nav"><a class="nav-marca" href="#inicio" aria-label={`${negocio.nome}, início`}><Marca classe="lustre" /></a><nav aria-label="Principal"><ul>{menu.map((m) => <li><a href={m.href}>{m.nome}</a></li>)}</ul></nav></header>

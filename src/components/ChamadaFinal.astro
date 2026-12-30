@@ -1,0 +1,9 @@
+---
+import BotaoWhatsApp from './BotaoWhatsApp.astro'; import { negocio } from '../data/negocio.js';
+---
+<section class="final" aria-labelledby="t-final">
+  <div class="final-luz" aria-hidden="true"></div>
+  <h2 id="t-final" data-sobe>Seu próximo momento especial merece um bolo inesquecível.</h2>
+  <img src="/bolos/bolo-sempre-foi-voce-1300.webp" srcset="/bolos/bolo-sempre-foi-voce-700.webp 706w, /bolos/bolo-sempre-foi-voce-1300.webp 1310w" sizes="(min-width: 900px) 55vw, 108vw" width="1278" height="1268" alt="Bolo branco com bordas azuis e uma mensagem de amor no topo" loading="lazy" data-deriva="10" />
+  <div class="acoes"><BotaoWhatsApp classe="botao claro">Encomendar pelo WhatsApp</BotaoWhatsApp><a class="botao vazado" href={negocio.instagram.url} target="_blank" rel="noopener noreferrer">Seguir no Instagram</a></div>
+</section>
