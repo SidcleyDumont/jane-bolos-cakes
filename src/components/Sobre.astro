@@ -1,10 +1,19 @@
 ---
-import { negocio } from '../data/negocio.js'; import Marca from './Marca.astro';
+import { negocio } from '../data/negocio.js'; import Marca from './Marca.astro'; import BotaoWhatsApp from './BotaoWhatsApp.astro'; import VideoVivo from './VideoVivo.astro';
 ---
-<section class="sobre" aria-labelledby="t-sobre">
+<section aria-labelledby="t-sobre">
+<div class="sobre">
   <div class="sobre-nome" aria-hidden="true"><Marca sizes="(min-width: 900px) 32vw, 66vw" adiar /></div>
   <img src="/bolos/jane-confeitando-1300.webp" srcset="/bolos/jane-confeitando-700.webp 679w, /bolos/jane-confeitando-1300.webp 1261w" sizes="(min-width: 900px) 62vw, 100vw" width="1320" height="1361" alt="Jane, de dolmã rosa, confeitando um bolo com cobertura rosa" loading="lazy" />
   <div class="sobre-texto" data-sobe><h2 id="t-sobre">Quem confeita é a Jane</h2>
-    <p>Conheça Jane Bolos Cakes, uma confeiteira de Mamanguape que prepara bolos para aniversário, chantininho, ganache cake, doces, tortas e salgados.</p>
+    <p>Jane é a confeiteira por trás da Jane Bolos Cakes, em Mamanguape. É com ela que você conversa, e é dela o cuidado com cada bolo, da cobertura ao último detalhe da decoração.</p>
     <a class="botao claro" href={negocio.instagram.url} target="_blank" rel="noopener noreferrer">Conheça o Instagram</a></div>
+</div>
+<div class="oficio">
+  <VideoVivo nome="jane-confeitando" classe="oficio-filme" alt="Mãos da Jane cobrindo um bolo com creme lilás" />
+  <div data-sobe><h3>O capricho aparece no acabamento</h3>
+    <p>No vídeo, a Jane aplica a cobertura com o bico, alisa a lateral com a espátula e mostra o bolo pronto, com flores, borboletas e o nome no topo.</p>
+    <p>O bolo costuma ser o centro da mesa e das fotos. Por isso o tema, as cores e os detalhes são combinados com você antes de ela começar.</p>
+    <BotaoWhatsApp>Conversar com a Jane</BotaoWhatsApp></div>
+</div>
 </section>

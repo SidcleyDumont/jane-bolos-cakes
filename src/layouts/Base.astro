@@ -1,7 +1,7 @@
 ---
 import { site, negocio } from '../data/negocio.js';
 import fonteTitulo from '@fontsource/gloock/files/gloock-latin-400-normal.woff2?url';
-import '../styles/global.css'; import '../styles/abertura.css'; import '../styles/secoes.css'; import '../styles/intro.css';
+import '../styles/global.css'; import '../styles/abertura.css'; import '../styles/secoes.css'; import '../styles/intro.css'; import '../styles/comercial.css';
 const og = new URL('/compartilhar.jpg', site.url).href;
 const ld = { '@context': 'https://schema.org', '@type': 'Bakery', logo: new URL('/marca/logo-fundo-bordo.png', site.url).href, name: negocio.nome, url: site.url, image: og, email: negocio.email, telephone: '+' + negocio.whatsapp.numero, address: { '@type': 'PostalAddress', streetAddress: 'Rua Rivaldo Calixto, S/N, Areal', addressLocality: 'Mamanguape', addressRegion: 'PB', addressCountry: 'BR' }, sameAs: [negocio.instagram.url] };
 ---

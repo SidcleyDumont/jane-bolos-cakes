@@ -9,12 +9,16 @@ const COR = {
   creme: ['#fff6ea', '#f6dfc8', '#e2bf9f', 1], ouro: ['#f6cf83', '#dfa347', '#b57a22', 1], claro: ['#ffd9e4', '#f5a9c2', '#df7a9e', 1],
 };
 const b = (foto, w, h, cor, marca, legenda, alt, extra = {}) => ({ foto, recorte: `/bolos/${foto}`, w, h, cor: COR[cor], claro: !!COR[cor][3], marca, legenda, alt, ...extra });
+const q = (foto, cor, marca, legenda, alt) => b(foto, 899, 1599, cor, marca, legenda, alt, { quadro: true }); // foto inteira, sem recorte
 export const galeria = [
   b('bolo-dois-andares-flores', 802, 1298, 'rosa', '3', 'Flores e bichos do bosque', 'Bolo branco de dois andares com flores, raposa, coelho e ursinho'),
+  q('bolo-fazenda', 'bordo', '3', 'Fazenda, três anos', 'Bolo de três andares com tema fazenda: celeiro, moinho, trator e bichos'),
   b('bolo-sonic', 971, 1834, 'ouro', '5', 'Tema Sonic', 'Bolo azul metálico com estrelas amarelas e personagens do Sonic no topo'),
   b('bolo-borboletas-trinta', 708, 1298, 'bordo', '30', 'Borboletas e pérolas', 'Bolo rosa e branco com borboletas, pérolas douradas e o número 30'),
+  q('bolo-safari', 'creme', '1', 'Safari, um ano', 'Bolo verde e marrom de quatro andares com tema safari, folhas e bichinhos'),
   b('bolo-dois-andares-homem-de-ferro', 734, 1833, 'creme', '9', 'Dois andares, Homem de Ferro', 'Bolo de dois andares vermelho e dourado com tema Homem de Ferro'),
   b('bolo-palmeiras', 1035, 1696, 'fundo', '11', 'Gol de aniversário', 'Bolo branco com gramado verde, bola de futebol e escudo do Palmeiras'),
+  q('mesa-fazenda', 'choco', '3', 'A mesa completa da fazenda', 'Mesa de festa com o bolo da fazenda ao centro, balões coloridos, doces e lembrancinhas'),
   b('bolo-happy-birthday', 1024, 1024, 'claro', 'Viva', 'Parabéns em dourado', 'Bolo escuro com docinhos no topo e Happy Birthday em dourado', { recorte: '/estudio/bolo.webp', menor: true }),
   b('bolo-dois-andares-carros', 1236, 1518, 'choco', '4', 'Dois andares, tema corrida', 'Bolo de dois andares vermelho e branco com pista e bandeira quadriculada'),
   b('bolo-seis-meses-churrasco', 795, 1299, 'rosa', '6', 'Seis meses, churrasco do papai', 'Bolo branco de seis meses com tema churrasco'),
@@ -36,6 +40,32 @@ export const categorias = {
   tortas: { nome: 'Tortas', texto: 'Pergunte à Jane quais são as opções.', cta: 'Quero uma torta', foto: { larguras: [640, 1080, 1600], alt: 'Fatia de torta com camadas de creme e morangos frescos', ilustrativa: true } },
   salgados: { nome: 'Salgados', texto: 'Para completar a mesa da comemoração.', cta: 'Quero salgados', botao: 'claro', foto: { larguras: [640, 1080, 1600], alt: 'Prato com coxinhas, bolinhas, quibes e empadinhas', ilustrativa: true } },
 };
+// Preços e cardápio: só o que a Jane informou. real = foto de um bolo dela; sem isso, o site mostra "Imagem ilustrativa".
+export const precos = {
+  porQuilo: [
+    { id: 'quilo', foto: 'quilo', real: true, alt: 'Bolo azul sem topo, com bordas brancas, flores vermelhas e uma frase escrita na cobertura', nome: 'Quilo do bolo, sem topo', valor: 'R$ 80', cta: 'Quero este bolo' },
+    { id: 'topoSimples', foto: 'topo-simples', real: true, alt: 'Bolo vermelho com laços e topo simples de papel, tema cerejas, com nome e nove anos', nome: 'Topo simples', antes: 'acréscimo de', valor: 'R$ 12', nota: 'Somente se o cliente quiser.', cta: 'Quero com topo simples' },
+    // vídeo provisório: trecho do vídeo da Jane confeitando. Trocar pelo de 8 segundos quando ele chegar
+    { id: 'topo3d', video: 'topo-borboletas', alt: 'Bolo lilás com borboletas, flores e topo com nome', nome: 'Topo mais elaborado, em 3D', antes: 'acréscimo de', valor: 'R$ 15', nota: 'Somente se o cliente quiser.', cta: 'Quero com topo 3D' },
+  ],
+  avisoQuilo: 'O quilo do bolo é um valor e o topo é outro, cobrado à parte.',
+  minis: [
+    { id: 'mini500', foto: 'mini-500', real: true, alt: 'Mini bolo branco com detalhes dourados, capelo e diploma no topo, tema Nono Ano, Concluintes 2026', nome: 'Mini bolo 500 gramas', valor: 'R$ 60', nota: 'Preço fixo, sem acréscimo.', cta: 'Quero o de 500 gramas' },
+    { id: 'mini800', foto: 'mini-800', real: true, alt: 'Bolo branco e azul de nove meses, tema Animadinhos, com crianças desenhadas no topo', nome: 'Mini bolo 800 gramas', valor: 'R$ 70', nota: 'Preço fixo, sem acréscimo.', cta: 'Quero o de 800 gramas' },
+  ],
+  avisoMinis: 'Os mini bolos são os únicos de preço fixo.',
+};
+export const cardapio = {
+  foto: null, // quando a foto original chegar: { src: '/cardapio/cardapio.webp', w: largura, h: altura }
+  recheios: ['Chocolate', 'Brigadeiro', 'Brigadeiro branco', 'Beijinho', 'Prestígio', 'Musse de maracujá', 'Musse de morango', 'Musse de morango com gotas de chocolate', 'Musse de chocolate', 'Ninho', ['Ninho com morangos', 'acréscimo de R$ 15'], 'Musse de ninho', 'Doce de leite', 'Doce de leite com ameixa', 'Napolitano', ['Dois amores, ninho com Nutella', 'acréscimo de R$ 12'], 'Paçoca'],
+  massas: ['Chocolate', 'Baunilha', 'Red velvet', 'Branca', 'Black'],
+};
+export const regras = [
+  'Encomenda com pelo menos 3 dias de antecedência.',
+  'Pagamento: 50% de entrada e 50% na retirada.',
+  'Não agenda sem a entrada dos 50%.',
+  'Em caso de desistência, os 50% da entrada não são devolvidos, porque são usados para comprar a mercadoria da encomenda.',
+];
 export const passos = [
   'Escolha o tema e a data da sua festa.',
   'Chame a Jane pelo WhatsApp e conte o que você deseja.',

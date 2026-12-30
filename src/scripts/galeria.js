@@ -1,5 +1,5 @@
 const g = document.querySelector('[data-galeria]'), q = (s) => g.querySelector(s), qa = (s) => [...g.querySelectorAll(s)];
-const palco = q('[data-palco]'), slides = qa('[data-slide]'), minis = qa('[data-ir]'), dlg = q('[data-ampliada]'), grande = q('[data-ampliada-img]'), pausa = q('[data-pausa]'), legendas = qa('[data-legenda]');
+const palco = q('[data-palco]'), slides = qa('[data-slide]'), minis = qa('[data-ir]'), dlg = q('[data-ampliada]'), grande = q('[data-ampliada-img]'), pausa = q('[data-pausa]'), legendas = qa('[data-legenda]'), quero = q('.galeria-texto .ligacao');
 const N = slides.length, TEMPO = 4000, ESPERA = 6000, calmo = matchMedia('(prefers-reduced-motion: reduce)');
 let pos = 0, alvo = 0, quadro = 0, visivel = false, parada = calmo.matches, foco = false, ate = 0, relogio = 0, mouse = false;
 const mod = (n) => ((n % N) + N) % N;
@@ -11,6 +11,8 @@ function anda() { const d = alvo - pos; if (Math.abs(d) < 0.001 || calmo.matches
 function marca() {
   const i = mod(Math.round(alvo)), s = slides[i];
   [i, i + 1, i - 1].forEach(carrega); legendas.forEach((l) => { if (l.textContent !== s.dataset.legendaTexto) { l.textContent = s.dataset.legendaTexto; if (!calmo.matches) l.animate([{ transform: 'translateY(60%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)' }); } }); g.classList.toggle('clara', s.dataset.claro === '1');
+  quero.href = s.dataset.waBolo;
+  const m = minis[i], tira = m.closest('ol'); tira.scrollTo({ left: m.parentNode.offsetLeft - (tira.clientWidth - m.offsetWidth) / 2, behavior: calmo.matches ? 'auto' : 'smooth' });
   slides.forEach((x, k) => x.tabIndex = k === i ? 0 : -1);
   minis.forEach((m, k) => k === i ? m.setAttribute('aria-current', 'true') : m.removeAttribute('aria-current'));
   if (dlg.open) { grande.src = s.dataset.grande; grande.alt = s.querySelector('img').alt; }

@@ -1,0 +1,11 @@
+---
+import BotaoWhatsApp from './BotaoWhatsApp.astro'; import { cardapio as c } from '../data/conteudo.js';
+---
+<section class="cardapio" id="cardapio" aria-labelledby="t-cardapio">
+  <h2 id="t-cardapio" data-sobe>Cardápio</h2>
+  {c.foto && <a class="cardapio-foto" href={c.foto.src} target="_blank" rel="noopener"><img src={c.foto.src} width={c.foto.w} height={c.foto.h} alt="Foto do cardápio da Jane. O mesmo conteúdo está escrito abaixo." loading="lazy" decoding="async" /><span>Toque para ampliar</span></a>}
+  <div class="cardapio-listas">
+    {[['Recheios', c.recheios], ['Massas', c.massas]].map(([t, l]) => <div class="lista"><h3>{t}</h3><ul>{l.map((i) => typeof i === 'string' ? <li>{i}</li> : <li>{i[0]} <em>{i[1]}</em></li>)}</ul></div>)}
+  </div>
+  <BotaoWhatsApp tipo="cardapio" classe="botao claro">Escolher com a Jane</BotaoWhatsApp>
+</section>

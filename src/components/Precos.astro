@@ -1,0 +1,15 @@
+---
+import BotaoWhatsApp from './BotaoWhatsApp.astro'; import VideoVivo from './VideoVivo.astro'; import { precos } from '../data/conteudo.js';
+const { porQuilo, avisoQuilo, minis, avisoMinis } = precos;
+---
+<section class="precos" id="precos" aria-labelledby="t-precos">
+  <h2 id="t-precos" data-sobe>Preços</h2>
+  {[porQuilo, minis].map((lista, k) => (<div class={`cartoes c${k}`}>
+    {lista.map((p) => (
+      <article class="cartao" data-sobe>
+        {p.video ? <VideoVivo nome={p.video} alt={p.alt} /> : <figure><img src={`/precos/${p.foto}-960.webp`} srcset={`/precos/${p.foto}-480.webp 480w, /precos/${p.foto}-960.webp 960w`} sizes="(min-width: 900px) 28vw, 88vw" width="960" height={k ? 1280 : 1200} alt={p.alt} loading="lazy" decoding="async" class:list={{ real: p.real }} />{!p.real && <figcaption>Imagem ilustrativa</figcaption>}</figure>}
+        <div class="cartao-texto"><h3>{p.nome}</h3><p class="valor">{p.antes && <small>{p.antes}</small>}<strong>{p.valor}</strong></p>{p.nota && <p>{p.nota}</p>}<BotaoWhatsApp tipo={p.id} rotulo={`${p.cta}: ${p.nome}, pelo WhatsApp`}>{p.cta}</BotaoWhatsApp></div>
+      </article>))}
+    <p class="aviso">{k ? avisoMinis : avisoQuilo}</p>
+  </div>))}
+</section>

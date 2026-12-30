@@ -1,0 +1,9 @@
+---
+// Vídeo curto, sem som: só baixa e toca perto da tela. A foto fica no lugar se ele falhar, com movimento reduzido ou economia de dados. scripts/videos.js cuida do resto.
+const { nome, alt, classe = '' } = Astro.props;
+---
+<div class={`filme ${classe}`} data-filme>
+  <img src={`/videos/${nome}.webp`} width="476" height="596" alt={alt} loading="lazy" decoding="async" />
+  <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback width="476" height="596" data-src={`/videos/${nome}.mp4`} aria-hidden="true" tabindex="-1"></video>
+  <button type="button" class="filme-botao" aria-label="Reproduzir o vídeo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M8.5 5v14M15.5 5v14" /><path class="i-toca" d="m8 5 11 7-11 7Z" /></svg></button>
+</div>
