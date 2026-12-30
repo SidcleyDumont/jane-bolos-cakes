@@ -28,6 +28,7 @@ Site de apresentação da confeiteira Jane Bolos Cakes, de Mamanguape, PB. Vitri
 | `public/estudio/`, `public/bolos/` | Bolo da abertura com mapa de relevo e recortes da galeria. |
 | `src/components/Categoria.astro` | Foto e texto de cada categoria. A foto vem de `public/categorias/`. |
 | `imagens-ilustrativas/` | Fotos das categorias em alta, com origem e licença em `CREDITOS.md`. |
+| `src/scripts/bolo-vivo.js`, `public/heroi/` | Vídeo do bolo na Hero, em loop, com foto de reserva. |
 | `public/chocolate/` | Quadros do vídeo, em versão larga e alta. |
 | `fotos-originais/` | Fotos como foram enviadas. Nunca inclua foto com rosto de criança sem autorização da família: a pasta `reservadas/` fica fora do Git. |
 
@@ -37,8 +38,9 @@ Site de apresentação da confeiteira Jane Bolos Cakes, de Mamanguape, PB. Vitri
 - **Incluir bolo na galeria:** foto em `fotos-originais/` e `npm run fotos`; recorte sem fundo (PNG, feito com rembg) e `python3 scripts/preparar-recortes.py PASTA`; depois uma linha em `galeria`, em `conteudo.js`.
 - **Trocar foto de categoria:** substitua o JPG em `imagens-ilustrativas/`, rode `node scripts/preparar-categorias.mjs` e, se a foto for da Jane, tire `ilustrativa: true` em `conteudo.js`.
 - **Logo:** `python3 scripts/gerar-marca.py` refaz os tamanhos web e os ícones a partir de `identidade/`. A extração do filme está em `scripts/extrair-logo/`.
-- **Trocar o bolo da abertura:** `scripts/texturas-estudio.py RECORTE.png PROFUNDIDADE.npy`, com mapa do MiDaS, e depois `node scripts/gerar-cenas.cjs URL PASTA` para a cena de reserva.
+- **Bolo antigo da Hero (hoje só na galeria e na imagem de compartilhar):** `scripts/texturas-estudio.py RECORTE.png PROFUNDIDADE.npy`, com mapa do MiDaS, e depois `node scripts/gerar-cenas.cjs URL PASTA` para a cena de reserva.
 - **Trocar o filme da marca:** troque `video-original/logo-reveal-vertical.mp4` e rode `scripts/preparar-intro.sh`. O segundo em que a passagem começa fica em `src/data/abertura-video.js` (`fim`), junto do tempo máximo (`limite`). Se o filme mudar, meça de novo a posição da logo (`TRILHO` em `intro.js`). Para retirar, apague `<Intro />` de `src/pages/index.astro`. Ele toca uma vez por visita.
+- **Refazer o vídeo da Hero:** `node scripts/preparar-heroi.mjs` recorta o bolo de `video-original/logo-reveal-vertical.mp4`, sem a logo. Textos e caminhos em `conteudo.js` (`abertura.bolo`).
 - **Trocar o filme do chocolate:** `python3 scripts/fatiar-chocolate.py`. O corte em 5,3 s é proposital: depois disso o vídeo mostra um bolo que não é da Jane.
 - **Liberar para o Google:** `indexar: true` em `negocio.js`, depois da aprovação da proprietária.
 

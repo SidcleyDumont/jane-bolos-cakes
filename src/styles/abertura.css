@@ -1,8 +1,12 @@
 @property --veu { syntax: '<number>'; inherits: true; initial-value: 1; }
 .abertura { position: relative; background: var(--noite); } .vivo .abertura { height: 560svh; }
-.cena { position: relative; height: calc(100svh - var(--doca)); min-height: 460px; overflow: hidden; isolation: isolate; } .vivo .cena { position: sticky; top: 0; }
-.cena > canvas, .retaguarda, .retaguarda img, .chocolate, .chocolate canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .retaguarda img { object-fit: cover; }
-.vivo .retaguarda { visibility: hidden; opacity: 0; animation: socorro .6s 3.5s forwards; } @keyframes socorro { to { visibility: visible; opacity: 1; } } .com-luz:not(.sem-gl) .retaguarda { display: none; } .sem-gl .retaguarda { visibility: visible; opacity: 1; animation: none; }
+.cena { position: relative; background: radial-gradient(60% 70% at 70% 48%, #a5145a, #4d0626 55%, #1d0310); height: calc(100svh - var(--doca)); min-height: 460px; overflow: hidden; isolation: isolate; } .vivo .cena { position: sticky; top: 0; }
+.cena > canvas, .chocolate, .chocolate canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .estudio { opacity: 0; transition: opacity .6s; } .com-luz .estudio { opacity: 1; }
+/* bolo em vídeo: sem moldura, as quatro bordas se desfazem no fundo. A foto fica embaixo e aparece sempre que o vídeo não toca */
+.bolo-vivo { position: absolute; z-index: 1; left: var(--bx, 50%); top: var(--by, 41%); width: var(--bl, 136vw); aspect-ratio: 1080/686; transform: translate(-50%, -50%); pointer-events: none; will-change: transform; -webkit-mask: linear-gradient(90deg, #0000 1%, #0006 9%, #000 19% 81%, #0006 91%, #0000 99%), linear-gradient(#0000, #0008 12%, #000 27% 86%, #0000); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #0000 1%, #0006 9%, #000 19% 81%, #0006 91%, #0000 99%), linear-gradient(#0000, #0008 12%, #000 27% 86%, #0000); mask-composite: intersect; }
+.vivo .bolo-vivo { opacity: 0; animation: socorro .6s 12s forwards; } @keyframes socorro { to { opacity: 1; } } /* se o script não chegar, a foto aparece sozinha */
+.bolo-vivo > * { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; filter: saturate(1.08) brightness(1.1); } .bolo-vivo video { opacity: 0; transition: opacity .7s; } .tocando video { opacity: 1; }
+.aviso-bolo { align-self: flex-end; margin-bottom: 4px; font-size: .6875rem; letter-spacing: .02em; color: #fbeadbb8; opacity: var(--veu, 1); }
 .chocolate { z-index: 2; background: #150804; visibility: hidden; } .chocolate::after { content: ''; position: absolute; inset: 0; background: radial-gradient(75% 60% at 50% 48%, #15080499, #15080400 70%); }
 .assinatura { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; justify-items: center; gap: 26px; visibility: hidden; } .marca-filme { width: min(78vw, 56svh); } .assinatura p { font: 400 clamp(1.4rem, 1rem + 1.6vw, 2.4rem)/1.1 var(--titulo); }
 .andares { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; pointer-events: none; } .andares i { flex: 1; margin-top: -1px; background: var(--rosa-fundo); visibility: hidden; } .vivo .andares i { visibility: visible; transform: translateY(305%); }
@@ -16,6 +20,7 @@ h1 .linha { display: block; overflow: clip; overflow-clip-margin: .03em; padding
 @media (max-width: 359px) { .frente .zap { display: none; } .frente .botao { padding-inline: 5px; font-size: .7125rem; } }
 @media (min-width: 700px) { .frente .botao { flex: none; padding-inline: 26px; font-size: .9375rem; letter-spacing: .035em; } }
 @media (min-aspect-ratio: 23/20) {
+  .bolo-vivo { left: var(--bx, 71.5%); top: var(--by, 53%); width: var(--bl, min(68vw, 136svh)); } .aviso-bolo { position: absolute; right: 100px; bottom: 26px; margin: 0; }
   .frente { justify-content: center; padding: var(--nav) var(--margem) 0; } .frente-marca { display: none; } .frente::before { inset: 0 45% 0 0; height: auto; background: linear-gradient(90deg, #170208d9, #17020800); }
   h1 { font-size: min(5.2vw, 13.2svh); margin-bottom: 5svh; } h1 .linha:nth-of-type(3) { padding-left: .9em; } .marca-filme { width: min(42vw, 66svh); }
 }

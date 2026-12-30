@@ -14,7 +14,13 @@ export function intro(comeca) {
   function ondeEsta(e) {
     const alto = v.dataset.quadro === v.dataset.quadroAlto, i = Math.min(12, Math.max(0, ((quadroFixo ? 8.6 : v.currentTime) - 3) * 2)), n = Math.min(11, Math.floor(i)), [ox, oy, ow] = TRILHO[n].map((a, j) => a + (TRILHO[n + 1][j] - a) * (i - n)),
       [nw, nh, k, dx, dy] = alto ? [720, 1400, 1.5, 0, 60] : [1600, 900, 900 / 854, 547, 0], x = dx + ox * k, y = dy + oy * k, w = ow * k, r = e.getBoundingClientRect(), s = r.width / r.height > 1.7779 ? r.height / nh : Math.max(r.width / nw, r.height / nh);
-    return { x: r.left + (r.width - nw * s) * 0.5 + x * s, y: r.top + (r.height - nh * s) * 0.5 + y * s, w: w * s };
+    return { x: r.left + (r.width - nw * s) * 0.5 + x * s, y: r.top + (r.height - nh * s) * 0.5 + y * s, w: w * s, bolo: ondeBolo((X) => r.left + (r.width - nw * s) * 0.5 + (dx + X * k) * s, (Y) => r.top + (r.height - nh * s) * 0.5 + (dy + Y * k) * s, k * s) };
+  }
+  // o vídeo da Hero é este mesmo bolo: centro e largura que ele teria aqui, para continuar do mesmo ponto. Escala e descida medidas a cada meio segundo, de 5 s a 9 s
+  const BOLO = [[1.1925, 50.4], [1.1563, 40.1], [1.125, 31.5], [1.0975, 24.4], [1.075, 18.4], [1.055, 13.3], [1.0388, 9.3], [1.0263, 5.9], [1.0138, 3.3]];
+  function ondeBolo(X, Y, z) {
+    const t = quadroFixo ? 8.6 : v.currentTime; if (t < 5) return null; const i = Math.min(8, (t - 5) * 2), n = Math.min(7, Math.floor(i)), [e, d] = BOLO[n].map((a, j) => a + (BOLO[n + 1][j] - a) * (i - n));
+    return { cx: X(240), cy: Y(680 + d - 28 * e), l: 580 * e * z };
   }
   const limite = +caixa.dataset.limite; let saindo = false, quadroFixo = false; const ouvintes = new AbortController(), o = { signal: ouvintes.signal, passive: true };
   function sai(rapido) {
@@ -28,7 +34,7 @@ export function intro(comeca) {
     gsap.timeline({ onComplete() { v.removeAttribute('src'); v.load(); raiz.classList.remove('com-intro', 'intro-toca'); caixa.remove(); avisa(); } })
       .to(caixa.querySelectorAll('.intro-pular'), { autoAlpha: 0, duration: 0.2 }, 0).fromTo(logo, { opacity: 0 }, { opacity: 1, duration: 0.3 * k }, 0)
       .fromTo(brilho, { opacity: 0, scale: 0.8 }, { opacity: 0.55, scale: 1, duration: 0.5 * k, ease: 'power1.in' }, 0.05 * k).to(tela, { opacity: 0, duration: 0.75 * k, ease: 'power1.inOut' }, 0.3 * k)
-      .call(comeca, null, 0.4 * k).to(brilho, { opacity: 0, scale: 1.25, duration: 0.8 * k, ease: 'power1.out' }, 0.6 * k).to(caixa, { opacity: 0, duration: 0.8 * k, ease: 'power1.inOut' }, 0.5 * k)
+      .call(() => comeca(de.bolo), null, 0.4 * k).to(brilho, { opacity: 0, scale: 1.25, duration: 0.8 * k, ease: 'power1.out' }, 0.6 * k).to(caixa, { opacity: 0, duration: 0.8 * k, ease: 'power1.inOut' }, 0.5 * k)
       .to(p, { t: 1, duration: 1.35 * k, ease: 'power3.inOut', onUpdate: segue }, 0.95 * k)
       .call(() => { raiz.classList.remove('logo-voando'); logo.remove(); gsap.fromTo(alvo, { '--b': '150%' }, { '--b': '-50%', duration: 1.1, ease: 'power1.inOut' }); }, null, 2.3 * k + 0.02);
     if (naPular) document.querySelector('.pular').focus({ preventScroll: true }), document.querySelector('.pular').blur();

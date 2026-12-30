@@ -4,12 +4,14 @@ import { abertura } from '../data/conteudo.js';
 ---
 <section class="abertura" id="inicio" aria-label="Apresentação">
   <div class="cena">
-    <picture class="retaguarda"><source media="(max-aspect-ratio: 1/1)" srcset="/estudio/cena-alta.webp" width="860" height="1720" /><img src="/estudio/cena-larga.webp" width="1600" height="900" alt="Bolo da Jane coberto de docinhos, com Happy Birthday em dourado" decoding="async" /></picture>
-    <canvas class="estudio" data-bolo="/estudio/bolo.webp" data-mapa="/estudio/mapa.webp" aria-hidden="true"></canvas>
+    <canvas class="estudio" aria-hidden="true"></canvas>
+    <div class="bolo-vivo"><img src={abertura.bolo.foto} width="1080" height="686" alt={abertura.bolo.alt} fetchpriority="high" decoding="async" />
+      <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-g={abertura.bolo.video} data-p={abertura.bolo.videoLeve}></video></div>
     <div class="chocolate" data-quadros={abertura.quadros} aria-hidden="true"><canvas></canvas></div>
     <div class="assinatura" aria-hidden="true"><Marca classe="marca-filme lustre" sizes="(min-aspect-ratio: 23/20) 34vw, 78vw" adiar /><p>{abertura.assinatura}</p></div>
     <div class="frente">
       <div class="frente-marca"><Marca classe="lustre" /></div>
+      <small class="aviso-bolo">Imagem ilustrativa</small>
       <h1>{abertura.titulo.map((l, i) => <Fragment>{i ? ' ' : ''}<span class="linha"><span>{l}</span></span></Fragment>)}</h1>
       <div class="acoes"><BotaoWhatsApp>Encomendar pelo WhatsApp</BotaoWhatsApp><a class="botao vazado" href="#bolos">Ver os bolos</a></div>
     </div>
