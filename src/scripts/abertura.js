@@ -4,7 +4,9 @@ import { estudio } from './estudio.js'; import { filme } from './chocolate.js'; 
 gsap.registerPlugin(ScrollTrigger); gsap.ticker.lagSmoothing(1200, 300); ScrollTrigger.config({ ignoreMobileResize: true });
 const sec = document.querySelector('.abertura'), $ = (s) => sec.querySelector(s), nav = document.querySelector('.nav');
 const vivo = document.documentElement.classList.contains('vivo'), caixa = $('.cena');
-new IntersectionObserver(([e]) => nav.classList.toggle('solida', !e.isIntersecting), { rootMargin: '-60px 0px 0px' }).observe(sec);
+// com movimento, a cena fica presa e o título sai antes: a barra só fecha no fim da Hero. Parada, a Hero rola de verdade e passaria por baixo da logo: a barra fecha assim que a página sai do topo
+if (vivo) new IntersectionObserver(([e]) => nav.classList.toggle('solida', !e.isIntersecting), { rootMargin: '-60px 0px 0px' }).observe(sec);
+else { const fecha = () => nav.classList.toggle('solida', scrollY > 8); addEventListener('scroll', fecha, { passive: true }); fecha(); }
 // enquadramento final do bolo: centro e largura do vídeo, em pixels da cena. No celular ele ocupa o vão entre a logo e o título
 const deitado = () => caixa.clientWidth / caixa.clientHeight > 1.15, bolo = $('.bolo-vivo'), PROP = 686 / 1080;
 function quadro() {
@@ -53,7 +55,7 @@ if (vivo || window.__foto) {
     const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 0.5 } });
     tl.to(R, { m: 1, duration: 1.25, ease: 'power1.in' }, 0)
       .to('.abertura h1 .linha', { x: (i) => (i % 2 ? 1 : -1) * Math.min(28, innerWidth * 0.02), y: (i) => -34 - i * 6, opacity: 0, duration: 0.3, stagger: 0.025, ease: 'power1.inOut' }, 0.06) // sai antes de o bolo chegar ao centro, sem passar da borda
-      .to('.frente', { '--veu': 0, duration: 0.6 }, 0.4).to('.frente-marca', { y: -90, opacity: 0, duration: 0.4 }, 0.15).to('.frente .acoes', { y: 70, autoAlpha: 0, duration: 0.4 }, 0.2)
+      .to('.frente', { '--veu': 0, duration: 0.6 }, 0.4).to('.frente-marca', { y: -12, opacity: 0, duration: 0.4 }, 0.15).to('.frente .acoes', { y: 70, autoAlpha: 0, duration: 0.4 }, 0.2)
       .fromTo('.chocolate', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35 }, 0.95).to(R, { choco: 1, duration: 0.01 }, 1.31)
       .to({ v: 0 }, { v: 1, duration: 2.7, onUpdate() { choco.vai(this.targets()[0].v, deitado()); } }, 0.95)
       .fromTo('.assinatura', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05 }, 1.8)

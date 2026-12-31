@@ -14,7 +14,7 @@
 .andares { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; pointer-events: none; } .andares i { flex: 1; margin-top: -1px; background: var(--rosa-fundo); visibility: hidden; } .vivo .andares i { visibility: visible; transform: translateY(305%); }
 .frente { position: absolute; inset: 0; z-index: 4; padding: calc(var(--nav) + 6px) clamp(14px, 4.4vw, 60px) 16px; display: flex; flex-direction: column; }
 .frente-marca { width: min(42vw, 18svh); margin: -6px auto auto; }
-h1 { font-size: min(10.2vw, 6.7svh); line-height: .93; letter-spacing: -.024em; margin-bottom: 2.2svh; text-shadow: 0 2px 26px #170208b3; }
+h1 { font-size: min(8.3vw, 4.9svh); line-height: .92; letter-spacing: -.018em; margin-bottom: clamp(10px, 1.7svh, 18px); text-shadow: 0 2px 26px #170208b3; }
 h1 .linha { display: block; overflow: clip; overflow-clip-margin: .03em; padding: .04em .06em .14em 0; margin-bottom: -.18em; } h1 .linha > span { display: inline-block; white-space: nowrap; transform-origin: 0 100%; }
 .frente::before { content: ''; position: absolute; inset: auto 0 0; height: 46%; z-index: -1; background: linear-gradient(#17020800, #170208e0 62%); }
 .frente::after { content: ''; position: absolute; inset: 0 0 auto; height: 34%; z-index: -1; background: linear-gradient(#170208e6 52%, #17020800); } .frente::before, .frente::after { opacity: var(--veu, 1); }
@@ -24,10 +24,10 @@ h1 .linha { display: block; overflow: clip; overflow-clip-margin: .03em; padding
 @media (min-aspect-ratio: 23/20) {
   .bolo-vivo { left: var(--bx, 71.5%); top: var(--by, 53%); width: var(--bl, min(68vw, 136svh)); } .aviso-bolo { position: absolute; right: 100px; bottom: 26px; margin: 0; }
   .frente { justify-content: center; padding: var(--nav) var(--margem) 0; } .frente-marca { display: none; } .frente::before { inset: 0 45% 0 0; height: auto; background: linear-gradient(90deg, #170208d9, #17020800); }
-  h1 { font-size: min(5.2vw, 13.2svh); margin-bottom: 5svh; } h1 .linha:nth-of-type(3) { padding-left: .9em; } .marca-filme { width: min(42vw, 66svh); }
+  h1 { font-size: clamp(2.25rem, min(3.7vw, 7svh), 4.25rem); margin-bottom: clamp(16px, 2.8svh, 28px); } .marca-filme { width: min(42vw, 66svh); }
 }
-@media (max-width: 1023px) and (min-aspect-ratio: 23/20) { .frente-marca { display: block; width: 116px; margin: 0 0 12px; } h1 { font-size: min(5.2vw, 12svh); margin-bottom: 3svh; } }
-@media (max-height: 500px) and (min-aspect-ratio: 3/2) { .cena { min-height: 0; } .frente { padding: 44px 32px 0; } .frente .frente-marca { width: 74px; margin-bottom: 6px; } .frente h1 { font-size: min(5.2vw, 10.4svh); margin-bottom: 10px; } .frente .botao { min-height: 46px; } .assinatura { gap: 10px; } }
-@media (min-aspect-ratio: 23/20) and (max-aspect-ratio: 3/2) { h1 { font-size: 4.3vw; } .frente .acoes { flex-wrap: wrap; max-width: 38vw; } }
+@media (max-width: 1023px) and (min-aspect-ratio: 23/20) { .frente-marca { display: block; width: 116px; margin: 0 0 12px; } h1 { font-size: min(3.9vw, 8svh); margin-bottom: 2.4svh; } }
+@media (max-height: 500px) and (min-aspect-ratio: 3/2) { .cena { min-height: 0; } .frente { padding: 44px 32px 0; } .frente .frente-marca { width: 74px; margin-bottom: 6px; } .frente h1 { font-size: min(4vw, 8.8svh); margin-bottom: 12px; } .frente .botao { min-height: 46px; padding-inline: 16px; font-size: .8125rem; letter-spacing: 0; } .assinatura { gap: 10px; } }
+@media (min-aspect-ratio: 23/20) and (max-aspect-ratio: 3/2) { h1 { font-size: 3.6vw; } .frente .botao { padding-inline: 14px; font-size: .8125rem; letter-spacing: 0; } }
 @media (min-aspect-ratio: 23/20) { .assistir { order: 3; margin: 10px 0 -54px; font-size: .9375rem; } }
 @media (max-height: 500px) and (min-aspect-ratio: 3/2) { .assistir { position: absolute; right: 32px; top: 54px; margin: 0; font-size: .8125rem; } }

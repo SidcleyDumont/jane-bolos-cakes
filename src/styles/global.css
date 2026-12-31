@@ -42,4 +42,5 @@ a { color: inherit; } button { font: inherit; color: inherit; background: none; 
   .flutuante { inset: auto 20px 24px auto; height: 64px; width: 64px; padding: 0; border: 0; background: none; } .flutuante-marca { display: none; }
   .flutuante-botao { width: 64px; height: 64px; padding: 0; justify-content: center; border-radius: 50%; } .flutuante-botao span { display: none; } .flutuante-botao .zap { width: 32px; height: 32px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } html:not(.quer-movimento) *, html:not(.quer-movimento) *::before, html:not(.quer-movimento) *::after { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } html:not(.quer-movimento) *, html:not(.quer-movimento) *::before, html:not(.quer-movimento) *::after { animation: none !important; transition: none !important; }
+  /* troca de estado do cabeçalho: curta e discreta, para não piscar */ html:not(.quer-movimento) .nav { transition: background-color .25s !important; } html:not(.quer-movimento) .nav-marca { transition: width .25s, margin .25s !important; } }
